@@ -372,6 +372,13 @@ footer .brand .mark{width:34px;height:31px}
 .give-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 18px 40px rgba(20,58,28,.08)}
 .give-text{color:var(--ink-soft);margin-bottom:16px}
 .btn-give{width:100%;justify-content:center;padding:15px 22px;font-size:1.05rem}
+.amt-label{font-weight:600;font-size:.95rem;color:var(--ink);margin:0}
+.amt-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-4px 0 4px}
+.amt{font:600 1rem var(--font-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 8px;cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s,color .2s}
+.amt:hover{border-color:color-mix(in srgb,var(--leaf) 55%,var(--line))}
+.amt.on{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 7%,var(--card));box-shadow:0 0 0 1px var(--leaf);color:var(--leaf)}
+.amt:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.amt-other{font-weight:500;font-size:.92rem}
 .give-secure{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-soft);padding-top:14px;border-top:1px solid var(--line)}
 .give-secure svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--leaf)}
 .steps::after{width:calc(42% - 6px)}
@@ -554,8 +561,17 @@ footer .brand .mark{width:34px;height:31px}
           <label class="fund-tile"><input type="radio" name="fund" value="zakat" id="fund-zakat"><span class="ft-title">زکوٰۃ</span><span class="ft-sub">زکوٰۃ کے الگ فنڈ میں جمع ہوگی</span></label>
         </div>
         <div class="give-card">
+          <p class="amt-label" id="amt-label">رقم منتخب کریں</p>
+          <div class="amt-pick" role="radiogroup" aria-labelledby="amt-label">
+            <button type="button" class="amt" role="radio" aria-checked="false" data-cents="2500"><span class="ltr">$25</span></button>
+            <button type="button" class="amt" role="radio" aria-checked="false" data-cents="5000"><span class="ltr">$50</span></button>
+            <button type="button" class="amt" role="radio" aria-checked="false" data-cents="10000"><span class="ltr">$100</span></button>
+            <button type="button" class="amt" role="radio" aria-checked="false" data-cents="25000"><span class="ltr">$250</span></button>
+            <button type="button" class="amt" role="radio" aria-checked="false" data-cents="50000"><span class="ltr">$500</span></button>
+            <button type="button" class="amt amt-other" role="radio" aria-checked="false" data-cents="">دیگر رقم</button>
+          </div>
           <div class="fund-panel active" data-panel="general">
-            <p class="give-text">کوئی بھی رقم منتخب کریں۔ آپ کا عطیہ ہسپتال کی تعمیر اور سازوسامان پر خرچ ہوگا۔</p>
+            <p class="give-text">آپ کا عطیہ ہسپتال کی تعمیر اور سازوسامان پر خرچ ہوگا۔</p>
             <a class="btn btn-solid btn-give" href="https://donate.stripe.com/28EdR27E15Lq9M0d9B5Ne02" target="_blank" rel="noopener">ابھی عطیہ دیں</a>
           </div>
           <div class="fund-panel" data-panel="zakat" aria-hidden="true">
@@ -815,6 +831,14 @@ footer .brand .mark{width:34px;height:31px}
   }
   tiles.forEach(function(t){t.querySelector('input').addEventListener('change',function(e){setFund(e.target.value)})});
   document.querySelectorAll('[data-fund]').forEach(function(a){a.addEventListener('click',function(){setFund(a.getAttribute('data-fund'))})});
+  var amts=[].slice.call(document.querySelectorAll('.amt'));
+  document.querySelectorAll('.btn-give').forEach(function(b){b.setAttribute('data-base',b.getAttribute('href'))});
+  function setAmt(c){
+    amts.forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});
+    var cents=c?c.getAttribute('data-cents'):'';
+    document.querySelectorAll('.btn-give').forEach(function(b){var u=b.getAttribute('data-base');b.setAttribute('href',cents?u+'?prefilled_amount='+cents:u)});
+  }
+  amts.forEach(function(c){c.addEventListener('click',function(){setAmt(c.classList.contains('on')?null:c)})});
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   var f=document.getElementById('contact-form'),st=document.getElementById('form-status'),btn=document.getElementById('f-submit');
