@@ -1,0 +1,4 @@
+# Netlify settings: the website files live in the "rahmatwelfare" folder. No build step.
+[build]
+  publish = "rahmatwelfare"
+  command = ""
