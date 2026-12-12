@@ -30,10 +30,10 @@ EXTRA_CSS = """
 MINI_JS = """<script>
 (function(){
   var UR=document.documentElement.lang==='ur',h=document.querySelector('.site-header');
-  function onScroll(){var d=window.scrollY>24;h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
+  function onScroll(){var nv=document.getElementById('nav'),d=window.scrollY>24||(nv&&nv.classList.contains('open'));h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var t=document.getElementById('menu-toggle'),n=document.getElementById('nav');
-  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu')});}
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu');onScroll()});}
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
 </script>"""

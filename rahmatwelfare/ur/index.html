@@ -399,6 +399,24 @@ footer .brand .mark{width:34px;height:31px}
 .give-secure svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--leaf)}
 .steps::after{width:calc(42% - 6px)}
 @media (max-width:860px){.steps::after{width:2px;height:calc(52% - 8px)}}
+
+/* Mobile: open menu covers the page; image-led hero */
+@media (max-width:1000px){
+  .nav.open{height:calc(100dvh - 72px);overflow-y:auto;box-shadow:0 24px 40px rgba(20,58,28,.12)}
+  html:has(.nav.open){overflow:hidden}
+}
+.lede-short{display:none}
+@media (max-width:860px){
+  .hero{padding-top:0}
+  .hero-grid{gap:22px}
+  .hero-figure{order:-1;aspect-ratio:4/3;max-height:none;margin-inline:calc(-1*max(20px,env(safe-area-inset-left,0px)));width:auto;border-radius:0}
+  .hero-figure img{object-position:center 8%}
+  .hero-copy{gap:18px}
+  .hero-copy .eyebrow{display:none}
+  .lede-more{display:none}.lede-short{display:inline}
+  .hero-actions{order:3}.hero-actions .btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+  .trust-wrap{order:4}.meaning{order:5}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=block">
 <style>
@@ -529,7 +547,7 @@ footer .brand .mark{width:34px;height:31px}
       <div class="hero-copy">
         <p class="eyebrow">رحمت ویلفیئر فاؤنڈیشن</p>
         <h1>معیاری علاج، <em>رحمت</em> کے ساتھ، اُن کے لیے جنہیں اس کی سب سے زیادہ ضرورت ہے۔</h1>
-        <p class="lede">ہم فیصل آباد، پاکستان میں <strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong> تعمیر کر رہے ہیں: ایک غیر منافع بخش ہسپتال جو دل، گردے اور کینسر کے مریضوں، ذیابیطس میں مبتلا افراد، اور اُن خاندانوں کو ہمدردانہ اور کم خرچ علاج فراہم کرے گا جو بصورتِ دیگر علاج کا خرچ برداشت نہیں کر سکتے۔</p>
+        <p class="lede">ہم فیصل آباد، پاکستان میں <strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong> تعمیر کر رہے ہیں<span class="lede-more">: ایک غیر منافع بخش ہسپتال جو دل، گردے اور کینسر کے مریضوں، ذیابیطس میں مبتلا افراد، اور اُن خاندانوں کو ہمدردانہ اور کم خرچ علاج فراہم کرے گا جو بصورتِ دیگر علاج کا خرچ برداشت نہیں کر سکتے۔</span><span class="lede-short">، ایک غیر منافع بخش ہسپتال اُن خاندانوں کے لیے جو علاج کا خرچ برداشت نہیں کر سکتے۔</span></p>
         <div class="trust-wrap">
           <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><strong>امریکی <span class="ltr">501(c)(3)</span> غیر منافع بخش ادارہ</strong><span class="sep" aria-hidden="true">·</span><span class="ein-inline ltr">EIN 99-3682690</span></span></p>
           <p class="tax-note">عطیات امریکی قانون کی اجازت کی حد تک ٹیکس سے قابلِ کٹوتی ہو سکتے ہیں۔</p>
@@ -824,11 +842,11 @@ footer .brand .mark{width:34px;height:31px}
   var STR=UR?{menu:'مینیو',close:'بند کریں',missing:'براہِ کرم یہ خانے پُر کریں: ',join:'، ',end:'۔',preview:'یہ پیش نظارہ ہے، اس لیے کچھ نہیں بھیجا گیا۔ ویب سائٹ لائیو ہونے پر پیغامات موصول ہوں گے۔',sending:'بھیجا جا رہا ہے…',send:'پیغام بھیجیں',ok:'شکریہ۔ آپ کا پیغام بھیج دیا گیا ہے، اور ہم ای میل کے ذریعے جواب دیں گے۔',err:'آپ کا پیغام نہیں بھیجا جا سکا۔ براہِ کرم اپنا انٹرنیٹ کنکشن چیک کر کے دوبارہ کوشش کریں۔'}
     :{menu:'Menu',close:'Close',missing:'Please add your ',join:', ',end:'.',preview:'This is a preview, so nothing was sent. Once the site is live, messages will be delivered.',sending:'Sending…',send:'Send message',ok:'Thank you. Your message has been sent, and we will reply by email.',err:'Your message could not be sent. Please check your connection and try again.'};
   var h=document.querySelector('.site-header');
-  function onScroll(){var d=window.scrollY>24;h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
+  function onScroll(){var nv=document.getElementById('nav'),d=window.scrollY>24||(nv&&nv.classList.contains('open'));h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var t=document.getElementById('menu-toggle'),n=document.getElementById('nav');
-  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?STR.close:STR.menu});
-  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=STR.menu}});
+  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?STR.close:STR.menu;onScroll()});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=STR.menu;onScroll()}});
 
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     var sel='section .section-head, .why-grid .prose, .pillar, .flow-node, .loop, .model-foot > div, .site-grid > div, .way, .giving, .form, .step';

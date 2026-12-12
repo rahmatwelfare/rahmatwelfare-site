@@ -400,6 +400,24 @@ footer .brand .mark{width:34px;height:31px}
 .steps::after{width:calc(42% - 6px)}
 @media (max-width:860px){.steps::after{width:2px;height:calc(52% - 8px)}}
 
+/* Mobile: open menu covers the page; image-led hero */
+@media (max-width:1000px){
+  .nav.open{height:calc(100dvh - 72px);overflow-y:auto;box-shadow:0 24px 40px rgba(20,58,28,.12)}
+  html:has(.nav.open){overflow:hidden}
+}
+.lede-short{display:none}
+@media (max-width:860px){
+  .hero{padding-top:0}
+  .hero-grid{gap:22px}
+  .hero-figure{order:-1;aspect-ratio:4/3;max-height:none;margin-inline:calc(-1*max(20px,env(safe-area-inset-left,0px)));width:auto;border-radius:0}
+  .hero-figure img{object-position:center 8%}
+  .hero-copy{gap:18px}
+  .hero-copy .eyebrow{display:none}
+  .lede-more{display:none}.lede-short{display:inline}
+  .hero-actions{order:3}.hero-actions .btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+  .trust-wrap{order:4}.meaning{order:5}
+}
+
 .page-main{padding-block:calc(84px + clamp(40px,6vw,72px)) clamp(64px,9vw,110px)}
 .legal{max-width:760px}
 .legal h1{font-family:var(--font-display);font-weight:500;font-size:var(--step-3);line-height:1.15;margin:0 0 10px;color:var(--ink)}
@@ -502,10 +520,10 @@ footer .brand .mark{width:34px;height:31px}
 <script>
 (function(){
   var UR=document.documentElement.lang==='ur',h=document.querySelector('.site-header');
-  function onScroll(){var d=window.scrollY>24;h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
+  function onScroll(){var nv=document.getElementById('nav'),d=window.scrollY>24||(nv&&nv.classList.contains('open'));h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var t=document.getElementById('menu-toggle'),n=document.getElementById('nav');
-  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu')});}
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu');onScroll()});}
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
 </script>
