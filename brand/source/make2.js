@@ -14,8 +14,8 @@ let d='';for(const poly of polys){const ring=poly[0].map(c=>proj(c));const h=Mat
 const g=rough.generator();
 const R=x=>x.replace(/-?\d+\.\d+/g,m=>(+m).toFixed(1));
 const P=o=>g.toPaths(o).map(p=>R(p.d));
-const outline=g.path(d,{roughness:0.7,bowing:0.4,strokeWidth:2.2,seed:11});
-const fill=g.path(d,{roughness:1.1,stroke:'none',fill:'#000',fillStyle:'hachure',hachureGap:8,hachureAngle:-38,fillWeight:1,seed:5});
+const outline=g.path(d,{roughness:0.3,bowing:0.2,strokeWidth:2,seed:11,disableMultiStroke:true});
+const fill=g.path(d,{roughness:0.4,stroke:'none',fill:'#000',fillStyle:'hachure',hachureGap:10,disableMultiStrokeFill:true,hachureAngle:-38,fillWeight:1,seed:5});
 const cities={faisalabad:[73.079,31.418],lahore:[74.3587,31.5204],islamabad:[73.0479,33.6844],karachi:[67.0099,24.8607]};
 const pt={};for(const k in cities){const [x,y]=proj(cities[k]);pt[k]=[+x.toFixed(1),+y.toFixed(1)]}
 const ring=g.ellipse(pt.faisalabad[0],pt.faisalabad[1],34,30,{roughness:1.4,strokeWidth:2,seed:3});

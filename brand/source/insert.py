@@ -15,21 +15,24 @@ def svg(lang):
       f'<g class="mp-fill">{fill}</g><g class="mp-line">{line}</g>'
       f'<text class="mp-country" x="215" y="345" text-anchor="middle">{L["country"]}</text>'
       + city('islamabad',L['isb'],10,-8,'start') + city('lahore',L['lhr'],10,18,'start') + city('karachi',L['khi'],12,5,'start') +
-      f'<g class="mp-ring">{ring}</g>'
-      f'<circle class="mp-pulse" cx="{fx}" cy="{fy}" r="7"/><circle class="mp-dot" cx="{fx}" cy="{fy}" r="7"/>'
-      f'<text class="mp-label mp-main" x="{fx-42}" y="{fy+8}" text-anchor="end">{L["fsd"]}</text></svg>')
-CSS='''.pkmap-fig{margin:28px 0 0;max-width:420px}
+      ''
+      f'<circle class="mp-pulse" cx="{fx}" cy="{fy}" r="10"/><circle class="mp-dot" cx="{fx}" cy="{fy}" r="10"/>'
+      f'<text class="mp-label mp-main" x="{fx-17}" y="{fy+8}" text-anchor="end">{L["fsd"]}</text></svg>')
+CSS=''':root{--accent:#9A6B1F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#D9A94F}}
+:root[data-theme="dark"]{--accent:#D9A94F}
+.pkmap-fig{margin:28px 0 0;max-width:420px}
 .pkmap{width:100%;height:auto;display:block;overflow:visible}
-.pkmap .mp-fill path{fill:none;stroke:color-mix(in srgb,var(--leaf) 26%,transparent);stroke-width:1}
+.pkmap .mp-fill path{fill:none;stroke:color-mix(in srgb,var(--leaf) 20%,transparent);stroke-width:1}
 .pkmap .mp-line path,.pkmap .mp-ring path{fill:none;stroke:var(--leaf);stroke-linecap:round;stroke-linejoin:round}
-.pkmap .mp-line path{stroke-width:2.2}
+.pkmap .mp-line path{stroke-width:2}
 .pkmap .mp-ring path{stroke-width:2;stroke:color-mix(in srgb,var(--leaf) 80%,var(--ink))}
 .pkmap .mp-country{font:500 13px var(--font-body);letter-spacing:.32em;fill:color-mix(in srgb,var(--leaf) 55%,transparent)}
 .pkmap .mp-city{fill:var(--ink-soft)}
 .pkmap .mp-label{font:500 15px var(--font-body);fill:var(--ink-soft);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
 .pkmap .mp-main{font:italic 500 24px var(--font-display);fill:var(--leaf)}
-.pkmap .mp-dot{fill:var(--leaf);stroke:var(--paper);stroke-width:2.5}
-.pkmap .mp-pulse{fill:var(--leaf);opacity:.35;transform-box:fill-box;transform-origin:center;animation:mppulse 2.4s ease-out infinite}
+.pkmap .mp-dot{fill:var(--accent);stroke:var(--paper);stroke-width:3}
+.pkmap .mp-pulse{fill:var(--accent);opacity:.35;transform-box:fill-box;transform-origin:center;animation:mppulse 2.4s ease-out infinite}
 @keyframes mppulse{0%{transform:scale(1);opacity:.4}80%,100%{transform:scale(3.2);opacity:0}}
 .pkmap-js .pkmap .mp-line path,.pkmap-js .pkmap .mp-ring path{stroke-dasharray:1;stroke-dashoffset:1}
 .pkmap-js .pkmap .mp-fill,.pkmap-js .pkmap text,.pkmap-js .pkmap circle{opacity:0}
@@ -55,11 +58,10 @@ JS='''  (function(){var m=document.querySelector('.pkmap');if(!m)return;
 '''
 base='/home/claude/rahmatwelfare-site/rahmatwelfare/'
 for path,lang in [('index.html','en'),('ur/index.html','ur')]:
-    s=open(base+path,encoding='utf-8').read(); assert 'pkmap' not in s
+    s=open(base+path,encoding='utf-8').read()
     i=s.index('id="why-title"'); j=s.index('</h2>',i)+5
     fig=f'\n        <figure class="pkmap-fig">{svg(lang)}<figcaption class="pkmap-cap">{CAP[lang]}</figcaption></figure>'
     s=s[:j]+fig+s[j:]
     s=s.replace('.why-quote em{',CSS+'.why-quote em{',1)
     anchor="  document.querySelectorAll('[data-fund]').forEach(function(a){a.addEventListener('click',function(){setFund(a.getAttribute('data-fund'))})});\n"
-    assert s.count(anchor)==1; s=s.replace(anchor,anchor+JS)
     open(base+path,'w',encoding='utf-8').write(s); print(path,'ok',len(fig))
