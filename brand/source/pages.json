@@ -1,0 +1,11 @@
+[
+  {"lang": "en", "path": "/privacy/", "alt": "/ur/privacy/", "body": "privacy-en.html",
+   "title": "Privacy policy · Rahmat Welfare Foundation",
+   "description": "How Rahmat Welfare Foundation collects, uses and protects information from donors and visitors to rahmatwelfare.org."},
+  {"lang": "ur", "path": "/ur/privacy/", "alt": "/privacy/", "body": "privacy-ur.html",
+   "title": "رازداری کی پالیسی · رحمت ویلفیئر فاؤنڈیشن",
+   "description": "رحمت ویلفیئر فاؤنڈیشن عطیہ دہندگان اور ویب سائٹ کے مہمانوں کی معلومات کیسے جمع، استعمال اور محفوظ کرتی ہے۔"},
+  {"lang": "en", "path": "/thank-you/", "alt": "/ur/", "body": "thanks-body.html", "js": "thanks.js", "noindex": true,
+   "title": "Thank you · Rahmat Welfare Foundation",
+   "description": "Thank you for supporting Rahmat Medical Center & Hospital."}
+]

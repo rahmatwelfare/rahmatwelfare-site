@@ -372,6 +372,29 @@ footer .brand .mark{width:34px;height:31px}
 .give-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 18px 40px rgba(20,58,28,.08)}
 .give-text{color:var(--ink-soft);margin-bottom:16px}
 .btn-give{width:100%;justify-content:center;padding:15px 22px;font-size:1.05rem}
+.site-stat{display:flex;gap:14px;align-items:center;margin:18px 0;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--leaf) 7%,var(--card));border:1px solid var(--line);color:var(--ink-soft)}
+.site-stat b{font-family:var(--font-display);font-size:var(--step-3);font-weight:500;color:var(--leaf);line-height:1;flex:none}
+.update-list{display:grid;gap:18px;max-width:780px}
+.update{padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px;border-inline-start:4px solid var(--leaf)}
+.update time{display:block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin-bottom:6px}
+.update h3{font-family:var(--font-display);font-size:var(--step-1);font-weight:500;line-height:1.3;margin:0 0 10px;color:var(--ink)}
+.update p{color:var(--ink-soft);margin:0}
+.updates-note{margin-top:18px;color:var(--ink-soft);font-size:.92rem}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--leaf) 5%,var(--card))}
+.freq-opt{border:0;background:none;border-radius:999px;padding:10px 12px;font:600 .95rem var(--font-body);color:var(--ink-soft);cursor:pointer;transition:background-color .2s,color .2s}
+.freq-opt.on{background:var(--leaf);color:var(--card)}
+.freq-opt:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.amt-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt-pick[hidden]{display:none}
+.amt{font:600 1rem var(--font-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 6px;cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s,color .2s}
+.amt small{display:block;font-weight:500;font-size:.72rem;color:var(--ink-soft)}
+.amt:hover{border-color:color-mix(in srgb,var(--leaf) 55%,var(--line))}
+.amt.on{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 7%,var(--card));box-shadow:0 0 0 1px var(--leaf);color:var(--leaf)}
+.amt:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.give-card.is-monthly .once-only{display:none}
+.manage-gift{font-size:.86rem;color:var(--ink-soft);margin:-6px 0 0}
+.manage-gift a{color:var(--leaf)}
+@media (max-width:420px){.amt-pick{grid-template-columns:repeat(2,1fr)}}
 .give-secure{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-soft);padding-top:14px;border-top:1px solid var(--line)}
 .give-secure svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--leaf)}
 .steps::after{width:calc(42% - 6px)}
@@ -449,7 +472,7 @@ footer .brand .mark{width:34px;height:31px}
         <a href="#site">See the site</a>
       </div>
       <ol class="steps">
-        <li class="step"><i class="dot done" aria-hidden="true"></i><span class="state on">Complete</span><h3>Land acquired</h3><p>The hospital site in Faisalabad has been purchased.</p></li>
+        <li class="step"><i class="dot done" aria-hidden="true"></i><span class="state on">Complete</span><h3>Land acquired</h3><p>The hospital site on Satiana Road, beside the Liver Foundation Trust, has been secured.</p></li>
         <li class="step"><i class="dot now" aria-hidden="true"></i><span class="state on">Underway</span><h3>Planning and concept design</h3><p>Architectural concepts are in development.</p></li>
         <li class="step"><i class="dot now" aria-hidden="true"></i><span class="state on">Now open</span><h3>Fundraising</h3><p>Donations are open to help build the hospital.</p></li>
         <li class="step"><i class="dot later" aria-hidden="true"></i><span class="state">Upcoming</span><h3>Construction</h3><p>Building and equipping the facility.</p></li>
@@ -473,8 +496,10 @@ footer .brand .mark{width:34px;height:31px}
           <label class="fund-tile"><input type="radio" name="fund" value="zakat" id="fund-zakat"><span class="ft-title">Zakat</span><span class="ft-sub">Kept in a separate Zakat fund</span></label>
         </div>
         <div class="give-card">
+          <div class="freq" role="radiogroup" aria-label="How often"><button type="button" class="freq-opt on" role="radio" aria-checked="true" data-freq="once">One-time</button><button type="button" class="freq-opt" role="radio" aria-checked="false" data-freq="monthly">Monthly</button></div>
+          <div class="amt-pick" role="radiogroup" aria-label="Monthly amount" hidden><button type="button" class="amt" role="radio" aria-checked="false" data-amt="25"><span class="ltr">$25</span><small>/month</small></button><button type="button" class="amt on" role="radio" aria-checked="true" data-amt="50"><span class="ltr">$50</span><small>/month</small></button><button type="button" class="amt" role="radio" aria-checked="false" data-amt="100"><span class="ltr">$100</span><small>/month</small></button><button type="button" class="amt" role="radio" aria-checked="false" data-amt="250"><span class="ltr">$250</span><small>/month</small></button></div>
           <div class="fund-panel active" data-panel="general">
-            <p class="give-text">Choose any amount. Your gift goes toward building and equipping the hospital.</p>
+            <p class="give-text"><span class="once-only">Choose any amount. </span>Your gift goes toward building and equipping the hospital.</p>
             <a class="btn btn-solid btn-give" href="https://donate.stripe.com/28EdR27E15Lq9M0d9B5Ne02?prefilled_amount=10000" target="_blank" rel="noopener">Donate now</a>
           </div>
           <div class="fund-panel" data-panel="zakat" aria-hidden="true">
@@ -482,6 +507,7 @@ footer .brand .mark{width:34px;height:31px}
             <a class="btn btn-solid btn-give" href="https://donate.stripe.com/fZu4gsf6t8XC7DSb1t5Ne03?prefilled_amount=10000" target="_blank" rel="noopener">Give Zakat</a>
           </div>
           <p class="give-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>You’ll complete your gift on Stripe’s secure page. Cards, Apple Pay and Google Pay are accepted.</span></p>
+          <p class="manage-gift">Already giving monthly? <a href="https://billing.stripe.com/p/login/eVq6oAcYl3Di0bqedF5Ne00" target="_blank" rel="noopener">Manage or cancel your gift</a></p>
         </div>
       </div>
       <div class="donate-info">
@@ -503,7 +529,7 @@ footer .brand .mark{width:34px;height:31px}
       <div class="prose">
         <p>Heart disease, kidney failure, cancer and diabetes need sustained, specialist treatment. For many families, the cost of that care is out of reach, and treatment is delayed or never begins.</p>
         <p>Rahmat Welfare Foundation exists to change that. Its flagship project, <strong>Rahmat Medical Center &amp; Hospital</strong>, will offer high-quality care with priority for people who are economically disadvantaged or otherwise underserved, alongside free and subsidized training for the paramedical staff the region depends on.</p>
-        <p>Land for the hospital has been purchased on Jaranwala Road and Lower Canal Road in Faisalabad. The project is now in its planning stage, and we are building the support needed to bring it to life.</p>
+        <p>Land for the hospital has been secured on Satiana Road in Faisalabad, right beside the <strong>Liver Foundation Trust</strong>, a liver center that already sees about 500 patients a day and will become part of <strong>Rahmat Medical Center &amp; Hospital</strong>. The project is now in its planning stage, and we are building the support needed to bring it to life.</p>
       </div>
     </div>
   </section>
@@ -600,12 +626,32 @@ footer .brand .mark{width:34px;height:31px}
         <div>
           <p class="eyebrow" style="color:var(--ink-soft)">Site address</p>
           <address class="address" style="font-style:normal">
-            <span>Jaranwala Road &amp; Lower Canal Road</span>
+            <span>Madina Garden, Satiana Road</span>
+            <span>Next to Punjab Housing Society</span>
             <span>Faisalabad, Punjab, Pakistan</span>
           </address>
-          <p class="prose" style="margin:14px 0 18px">The land has been purchased and is ready for the next stage. Planning and concept design for the hospital are now underway.</p>
+          <p class="prose" style="margin:14px 0 0">The hospital will be built on the land beside the <strong>Liver Foundation Trust</strong>, a nonprofit liver center that has offered free hepatitis screening and treatment since 2003. The liver center will join <strong>Rahmat Medical Center &amp; Hospital</strong>, bringing the whole campus under one name.</p>
+          <p class="site-stat"><b>~500</b><span>patients a day are already treated at the liver center next door.</span></p>
+          <p class="prose" style="margin:0 0 18px">The land is secured and ready for the next stage. Planning and concept design for the hospital are now underway.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="updates" id="updates" aria-labelledby="updates-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Project updates</p>
+        <h2 id="updates-title">News from the hospital project</h2>
+      </div>
+      <div class="update-list">
+        <article class="update">
+          <time datetime="2026-12">December 2026</time>
+          <h3>A new home beside a liver center that already serves 500 patients a day</h3>
+          <p><strong>Rahmat Medical Center &amp; Hospital</strong> will be built on Satiana Road in Faisalabad, on land beside the Liver Foundation Trust. The liver center has offered free hepatitis screening and treatment since 2003 and today sees about 500 patients a day. It will become part of <strong>Rahmat Medical Center &amp; Hospital</strong>, so the new hospital grows out of care the community already relies on.</p>
+        </article>
+      </div>
+      <p class="updates-note">We'll post new updates here as the project moves forward.</p>
     </div>
   </section>
 
@@ -684,10 +730,10 @@ footer .brand .mark{width:34px;height:31px}
     <div style="display:grid;gap:16px;justify-items:end">
     <div class="lang" role="group" aria-label="Language"><span class="opt on" aria-current="true">ENG</span><a class="opt" href="/ur/" lang="ur" hreflang="ur" aria-label="اردو (Urdu)">اردو</a></div>
     <nav class="foot-links" aria-label="Footer">
-      <a href="#donate">Donate</a><a href="#progress">Progress</a><a href="#mission">Mission</a><a href="#model">Our model</a><a href="#support">Support</a><a href="#contact">Contact</a>
+      <a href="#donate">Donate</a><a href="#progress">Progress</a><a href="#updates">Updates</a><a href="#mission">Mission</a><a href="#model">Our model</a><a href="#support">Support</a><a href="#contact">Contact</a><a href="/privacy/">Privacy</a>
     </nav>
     </div>
-    <p class="foot-legal">The hospital project is supported by <strong>Rahmat Medical Center</strong>, a U.S. 501(c)(3) nonprofit organization, EIN 99-3682690. The hospital is planned and not yet operating; no medical services are currently provided. Building images are architectural concepts. © <span id="yr">2026</span> Rahmat Welfare Foundation.</p>
+    <p class="foot-legal">The hospital project is supported by <strong>Rahmat Medical Center</strong>, a U.S. 501(c)(3) nonprofit organization, EIN 99-3682690. The hospital is planned and not yet operating, and Rahmat Medical Center does not currently provide medical services. The Liver Foundation Trust operates independently today. Building images are architectural concepts. © <span id="yr">2026</span> Rahmat Welfare Foundation.</p>
   </div>
 </footer>
 
@@ -734,6 +780,17 @@ footer .brand .mark{width:34px;height:31px}
   }
   tiles.forEach(function(t){t.querySelector('input').addEventListener('change',function(e){setFund(e.target.value)})});
   document.querySelectorAll('[data-fund]').forEach(function(a){a.addEventListener('click',function(){setFund(a.getAttribute('data-fund'))})});
+  var LINKS={"general": {"once": "https://donate.stripe.com/28EdR27E15Lq9M0d9B5Ne02?prefilled_amount=10000", "25": "https://donate.stripe.com/6oUaEQ7E1a1G7DS4D55Ne04", "50": "https://donate.stripe.com/6oU9AMf6t5Lq8HW6Ld5Ne05", "100": "https://donate.stripe.com/5kQcMY0bzc9O4rGb1t5Ne06", "250": "https://donate.stripe.com/bJe7sE2jHfm0f6kglN5Ne07"}, "zakat": {"once": "https://donate.stripe.com/fZu4gsf6t8XC7DSb1t5Ne03?prefilled_amount=10000", "25": "https://donate.stripe.com/7sY00cbUh3Di7DSc5x5Ne08", "50": "https://donate.stripe.com/6oU9AM1fD2ze8HW1qT5Ne09", "100": "https://donate.stripe.com/7sYcMYf6t8XC7DS9Xp5Ne0a", "250": "https://donate.stripe.com/eVqfZacYla1Ggaod9B5Ne0b"}},LBL={once:{general:'Donate now',zakat:'Give Zakat'},monthly:{general:function(a){return 'Give $'+a+' monthly'},zakat:function(a){return 'Give $'+a+' Zakat monthly'}}},freq='once',amt='50';
+  function syncGive(){
+    document.querySelectorAll('.fund-panel').forEach(function(p){var f=p.getAttribute('data-panel'),b=p.querySelector('.btn-give');if(!b||!LINKS[f])return;
+      b.setAttribute('href',freq==='once'?LINKS[f].once:LINKS[f][amt]);b.textContent=freq==='once'?LBL.once[f]:LBL.monthly[f](amt)});
+    document.querySelector('.amt-pick').hidden=freq!=='monthly';
+    document.querySelector('.give-card').classList.toggle('is-monthly',freq==='monthly');
+  }
+  document.querySelectorAll('.freq-opt').forEach(function(o){o.addEventListener('click',function(){freq=o.getAttribute('data-freq');
+    document.querySelectorAll('.freq-opt').forEach(function(x){var on=x===o;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});syncGive()})});
+  document.querySelectorAll('.amt').forEach(function(c){c.addEventListener('click',function(){amt=c.getAttribute('data-amt');
+    document.querySelectorAll('.amt').forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});syncGive()})});
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   var f=document.getElementById('contact-form'),st=document.getElementById('form-status'),btn=document.getElementById('f-submit');

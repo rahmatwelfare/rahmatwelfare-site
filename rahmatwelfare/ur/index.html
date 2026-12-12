@@ -372,6 +372,29 @@ footer .brand .mark{width:34px;height:31px}
 .give-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 18px 40px rgba(20,58,28,.08)}
 .give-text{color:var(--ink-soft);margin-bottom:16px}
 .btn-give{width:100%;justify-content:center;padding:15px 22px;font-size:1.05rem}
+.site-stat{display:flex;gap:14px;align-items:center;margin:18px 0;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--leaf) 7%,var(--card));border:1px solid var(--line);color:var(--ink-soft)}
+.site-stat b{font-family:var(--font-display);font-size:var(--step-3);font-weight:500;color:var(--leaf);line-height:1;flex:none}
+.update-list{display:grid;gap:18px;max-width:780px}
+.update{padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px;border-inline-start:4px solid var(--leaf)}
+.update time{display:block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin-bottom:6px}
+.update h3{font-family:var(--font-display);font-size:var(--step-1);font-weight:500;line-height:1.3;margin:0 0 10px;color:var(--ink)}
+.update p{color:var(--ink-soft);margin:0}
+.updates-note{margin-top:18px;color:var(--ink-soft);font-size:.92rem}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--leaf) 5%,var(--card))}
+.freq-opt{border:0;background:none;border-radius:999px;padding:10px 12px;font:600 .95rem var(--font-body);color:var(--ink-soft);cursor:pointer;transition:background-color .2s,color .2s}
+.freq-opt.on{background:var(--leaf);color:var(--card)}
+.freq-opt:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.amt-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt-pick[hidden]{display:none}
+.amt{font:600 1rem var(--font-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 6px;cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s,color .2s}
+.amt small{display:block;font-weight:500;font-size:.72rem;color:var(--ink-soft)}
+.amt:hover{border-color:color-mix(in srgb,var(--leaf) 55%,var(--line))}
+.amt.on{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 7%,var(--card));box-shadow:0 0 0 1px var(--leaf);color:var(--leaf)}
+.amt:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.give-card.is-monthly .once-only{display:none}
+.manage-gift{font-size:.86rem;color:var(--ink-soft);margin:-6px 0 0}
+.manage-gift a{color:var(--leaf)}
+@media (max-width:420px){.amt-pick{grid-template-columns:repeat(2,1fr)}}
 .give-secure{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-soft);padding-top:14px;border-top:1px solid var(--line)}
 .give-secure svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--leaf)}
 .steps::after{width:calc(42% - 6px)}
@@ -530,7 +553,7 @@ footer .brand .mark{width:34px;height:31px}
         <a href="#site">مقام دیکھیں</a>
       </div>
       <ol class="steps">
-        <li class="step"><i class="dot done" aria-hidden="true"></i><span class="state on">مکمل</span><h3>زمین کی خریداری</h3><p>فیصل آباد میں ہسپتال کے لیے زمین خرید لی گئی ہے۔</p></li>
+        <li class="step"><i class="dot done" aria-hidden="true"></i><span class="state on">مکمل</span><h3>زمین کی خریداری</h3><p>ستیانہ روڈ پر، لیور فاؤنڈیشن ٹرسٹ کے ساتھ، ہسپتال کے لیے زمین حاصل کر لی گئی ہے۔</p></li>
         <li class="step"><i class="dot now" aria-hidden="true"></i><span class="state on">جاری</span><h3>منصوبہ بندی اور ابتدائی ڈیزائن</h3><p>تعمیراتی خاکوں پر کام جاری ہے۔</p></li>
         <li class="step"><i class="dot now" aria-hidden="true"></i><span class="state on">اب جاری</span><h3>عطیات کی مہم</h3><p>ہسپتال کی تعمیر کے لیے عطیات کا سلسلہ شروع ہو چکا ہے۔</p></li>
         <li class="step"><i class="dot later" aria-hidden="true"></i><span class="state">آئندہ</span><h3>تعمیر</h3><p>عمارت کی تعمیر اور سازوسامان کی فراہمی۔</p></li>
@@ -554,8 +577,10 @@ footer .brand .mark{width:34px;height:31px}
           <label class="fund-tile"><input type="radio" name="fund" value="zakat" id="fund-zakat"><span class="ft-title">زکوٰۃ</span><span class="ft-sub">زکوٰۃ کے الگ فنڈ میں جمع ہوگی</span></label>
         </div>
         <div class="give-card">
+          <div class="freq" role="radiogroup" aria-label="کتنی بار"><button type="button" class="freq-opt on" role="radio" aria-checked="true" data-freq="once">ایک بار</button><button type="button" class="freq-opt" role="radio" aria-checked="false" data-freq="monthly">ماہانہ</button></div>
+          <div class="amt-pick" role="radiogroup" aria-label="ماہانہ رقم" hidden><button type="button" class="amt" role="radio" aria-checked="false" data-amt="25"><span class="ltr">$25</span><small>ماہانہ</small></button><button type="button" class="amt on" role="radio" aria-checked="true" data-amt="50"><span class="ltr">$50</span><small>ماہانہ</small></button><button type="button" class="amt" role="radio" aria-checked="false" data-amt="100"><span class="ltr">$100</span><small>ماہانہ</small></button><button type="button" class="amt" role="radio" aria-checked="false" data-amt="250"><span class="ltr">$250</span><small>ماہانہ</small></button></div>
           <div class="fund-panel active" data-panel="general">
-            <p class="give-text">کوئی بھی رقم منتخب کریں۔ آپ کا عطیہ ہسپتال کی تعمیر اور سازوسامان پر خرچ ہوگا۔</p>
+            <p class="give-text"><span class="once-only">کوئی بھی رقم منتخب کریں۔ </span>آپ کا عطیہ ہسپتال کی تعمیر اور سازوسامان پر خرچ ہوگا۔</p>
             <a class="btn btn-solid btn-give" href="https://donate.stripe.com/28EdR27E15Lq9M0d9B5Ne02?prefilled_amount=10000" target="_blank" rel="noopener">ابھی عطیہ دیں</a>
           </div>
           <div class="fund-panel" data-panel="zakat" aria-hidden="true">
@@ -563,6 +588,7 @@ footer .brand .mark{width:34px;height:31px}
             <a class="btn btn-solid btn-give" href="https://donate.stripe.com/fZu4gsf6t8XC7DSb1t5Ne03?prefilled_amount=10000" target="_blank" rel="noopener">زکوٰۃ ادا کریں</a>
           </div>
           <p class="give-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>آپ اپنا عطیہ <span class="ltr">Stripe</span> کے محفوظ صفحے پر مکمل کریں گے۔ کارڈ، <span class="ltr">Apple Pay</span> اور <span class="ltr">Google Pay</span> قبول ہیں۔ ادائیگی کا صفحہ انگریزی میں ہے۔</span></p>
+          <p class="manage-gift">پہلے سے ماہانہ عطیہ دے رہے ہیں؟ <a href="https://billing.stripe.com/p/login/eVq6oAcYl3Di0bqedF5Ne00" target="_blank" rel="noopener">اپنا عطیہ تبدیل یا منسوخ کریں</a></p>
         </div>
       </div>
       <div class="donate-info">
@@ -584,7 +610,7 @@ footer .brand .mark{width:34px;height:31px}
       <div class="prose">
         <p>دل کی بیماری، گردوں کا ناکارہ ہونا، کینسر اور ذیابیطس مسلسل اور ماہرانہ علاج کا تقاضا کرتے ہیں۔ بہت سے خاندانوں کے لیے اس علاج کا خرچ ان کی پہنچ سے باہر ہوتا ہے، اور علاج میں تاخیر ہو جاتی ہے یا علاج شروع ہی نہیں ہو پاتا۔</p>
         <p>رحمت ویلفیئر فاؤنڈیشن اسی صورتِ حال کو بدلنے کے لیے قائم کی گئی ہے۔ اس کا مرکزی منصوبہ، <strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong>، اعلیٰ معیار کا علاج فراہم کرے گا جس میں معاشی طور پر کمزور اور محروم طبقات کو ترجیح دی جائے گی، اور ساتھ ہی علاقے کے لیے ضروری پیرا میڈیکل عملے کو مفت اور رعایتی تربیت بھی دی جائے گی۔</p>
-        <p>ہسپتال کے لیے زمین فیصل آباد میں جڑانوالہ روڈ اور لوئر کینال روڈ پر خرید لی گئی ہے۔ منصوبہ اب منصوبہ بندی کے مرحلے میں ہے، اور ہم اسے حقیقت بنانے کے لیے درکار تعاون حاصل کر رہے ہیں۔</p>
+        <p>ہسپتال کے لیے زمین فیصل آباد میں ستیانہ روڈ پر، <strong>لیور فاؤنڈیشن ٹرسٹ</strong> کے بالکل ساتھ، حاصل کر لی گئی ہے۔ جگر کا یہ مرکز روزانہ تقریباً <span class="ltr">500</span> مریضوں کا علاج کرتا ہے اور <strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong> کا حصہ بن جائے گا۔ منصوبہ اب منصوبہ بندی کے مرحلے میں ہے، اور ہم اسے حقیقت بنانے کے لیے درکار تعاون حاصل کر رہے ہیں۔</p>
       </div>
     </div>
   </section>
@@ -681,12 +707,32 @@ footer .brand .mark{width:34px;height:31px}
         <div>
           <p class="eyebrow" style="color:var(--ink-soft)">پتا</p>
           <address class="address" style="font-style:normal">
-            <span>جڑانوالہ روڈ اور لوئر کینال روڈ</span>
+            <span>مدینہ گارڈن، ستیانہ روڈ</span>
+            <span>پنجاب ہاؤسنگ سوسائٹی کے ساتھ</span>
             <span>فیصل آباد، پنجاب، پاکستان</span>
           </address>
-          <p class="prose" style="margin:14px 0 18px">زمین خرید لی گئی ہے اور اگلے مرحلے کے لیے تیار ہے۔ ہسپتال کی منصوبہ بندی اور ابتدائی ڈیزائن پر کام اب جاری ہے۔</p>
+          <p class="prose" style="margin:14px 0 0">ہسپتال <strong>لیور فاؤنڈیشن ٹرسٹ</strong> کے ساتھ والی زمین پر تعمیر ہوگا، جو ایک غیر منافع بخش جگر کا مرکز ہے اور <span class="ltr">2003</span> سے ہیپاٹائٹس کی مفت اسکریننگ اور علاج فراہم کر رہا ہے۔ جگر کا یہ مرکز <strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong> کا حصہ بن جائے گا، اور یوں پورا احاطہ ایک ہی نام سے جانا جائے گا۔</p>
+          <p class="site-stat"><b class="ltr">~500</b><span>مریض روزانہ ساتھ والے جگر کے مرکز میں پہلے ہی علاج کے لیے آتے ہیں۔</span></p>
+          <p class="prose" style="margin:0 0 18px">زمین حاصل کر لی گئی ہے اور اگلے مرحلے کے لیے تیار ہے۔ ہسپتال کی منصوبہ بندی اور ابتدائی ڈیزائن پر کام اب جاری ہے۔</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="updates" id="updates" aria-labelledby="updates-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">منصوبے کی تازہ ترین صورتحال</p>
+        <h2 id="updates-title">ہسپتال منصوبے کی خبریں</h2>
+      </div>
+      <div class="update-list">
+        <article class="update">
+          <time datetime="2026-12">دسمبر <span class="ltr">2026</span></time>
+          <h3>جگر کے اس مرکز کے ساتھ نیا مقام جو روزانہ <span class="ltr">500</span> مریضوں کی خدمت کرتا ہے</h3>
+          <p><strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong> فیصل آباد میں ستیانہ روڈ پر، لیور فاؤنڈیشن ٹرسٹ کے ساتھ والی زمین پر تعمیر ہوگا۔ جگر کا یہ مرکز <span class="ltr">2003</span> سے ہیپاٹائٹس کی مفت اسکریننگ اور علاج فراہم کر رہا ہے اور آج روزانہ تقریباً <span class="ltr">500</span> مریضوں کو دیکھتا ہے۔ یہ <strong>رحمت میڈیکل سینٹر اینڈ ہسپتال</strong> کا حصہ بن جائے گا، تاکہ نیا ہسپتال اسی خدمت سے آگے بڑھے جس پر علاقے کے لوگ پہلے سے بھروسہ کرتے ہیں۔</p>
+        </article>
+      </div>
+      <p class="updates-note">منصوبے کی پیش رفت کے ساتھ ہم یہاں نئی معلومات شائع کرتے رہیں گے۔</p>
     </div>
   </section>
 
@@ -765,10 +811,10 @@ footer .brand .mark{width:34px;height:31px}
     <div style="display:grid;gap:16px;justify-items:end">
     <div class="lang" role="group" aria-label="زبان" dir="ltr"><a class="opt" href="/" lang="en" hreflang="en" aria-label="English">ENG</a><span class="opt on" lang="ur" aria-current="true">اردو</span></div>
     <nav class="foot-links" aria-label="فوٹر">
-      <a href="#donate">عطیہ دیں</a><a href="#progress">پیش رفت</a><a href="#mission">مشن</a><a href="#model">ہمارا ماڈل</a><a href="#support">تعاون</a><a href="#contact">رابطہ</a>
+      <a href="#donate">عطیہ دیں</a><a href="#progress">پیش رفت</a><a href="#updates">تازہ ترین</a><a href="#mission">مشن</a><a href="#model">ہمارا ماڈل</a><a href="#support">تعاون</a><a href="#contact">رابطہ</a><a href="/ur/privacy/">رازداری</a>
     </nav>
     </div>
-    <p class="foot-legal">اس ہسپتال منصوبے کو <strong>رحمت میڈیکل سینٹر</strong> کی معاونت حاصل ہے، جو ایک امریکی <span class="ltr">501(c)(3)</span> غیر منافع بخش ادارہ ہے <span class="ltr" style="white-space:nowrap">(EIN 99-3682690)</span>۔ ہسپتال ابھی زیرِ منصوبہ ہے اور فعال نہیں؛ فی الحال کوئی طبی خدمات فراہم نہیں کی جا رہیں۔ عمارت کی تصاویر تعمیراتی تصوراتی خاکے ہیں۔ © <span id="yr" class="ltr">2026</span> رحمت ویلفیئر فاؤنڈیشن۔</p>
+    <p class="foot-legal">اس ہسپتال منصوبے کو <strong>رحمت میڈیکل سینٹر</strong> کی معاونت حاصل ہے، جو ایک امریکی <span class="ltr">501(c)(3)</span> غیر منافع بخش ادارہ ہے <span class="ltr" style="white-space:nowrap">(EIN 99-3682690)</span>۔ ہسپتال ابھی زیرِ منصوبہ ہے اور فعال نہیں، اور رحمت میڈیکل سینٹر فی الحال کوئی طبی خدمات فراہم نہیں کرتا۔ لیور فاؤنڈیشن ٹرسٹ اس وقت آزادانہ طور پر کام کر رہا ہے۔ عمارت کی تصاویر تعمیراتی تصوراتی خاکے ہیں۔ © <span id="yr" class="ltr">2026</span> رحمت ویلفیئر فاؤنڈیشن۔</p>
   </div>
 </footer>
 <script>window.RW_LANG='ur'</script>
@@ -815,6 +861,17 @@ footer .brand .mark{width:34px;height:31px}
   }
   tiles.forEach(function(t){t.querySelector('input').addEventListener('change',function(e){setFund(e.target.value)})});
   document.querySelectorAll('[data-fund]').forEach(function(a){a.addEventListener('click',function(){setFund(a.getAttribute('data-fund'))})});
+  var LINKS={"general": {"once": "https://donate.stripe.com/28EdR27E15Lq9M0d9B5Ne02?prefilled_amount=10000", "25": "https://donate.stripe.com/6oUaEQ7E1a1G7DS4D55Ne04", "50": "https://donate.stripe.com/6oU9AMf6t5Lq8HW6Ld5Ne05", "100": "https://donate.stripe.com/5kQcMY0bzc9O4rGb1t5Ne06", "250": "https://donate.stripe.com/bJe7sE2jHfm0f6kglN5Ne07"}, "zakat": {"once": "https://donate.stripe.com/fZu4gsf6t8XC7DSb1t5Ne03?prefilled_amount=10000", "25": "https://donate.stripe.com/7sY00cbUh3Di7DSc5x5Ne08", "50": "https://donate.stripe.com/6oU9AM1fD2ze8HW1qT5Ne09", "100": "https://donate.stripe.com/7sYcMYf6t8XC7DS9Xp5Ne0a", "250": "https://donate.stripe.com/eVqfZacYla1Ggaod9B5Ne0b"}},LBL={once:{general:'ابھی عطیہ دیں',zakat:'زکوٰۃ ادا کریں'},monthly:{general:function(a){return 'ماہانہ $'+a+' عطیہ دیں'},zakat:function(a){return 'ماہانہ $'+a+' زکوٰۃ ادا کریں'}}},freq='once',amt='50';
+  function syncGive(){
+    document.querySelectorAll('.fund-panel').forEach(function(p){var f=p.getAttribute('data-panel'),b=p.querySelector('.btn-give');if(!b||!LINKS[f])return;
+      b.setAttribute('href',freq==='once'?LINKS[f].once:LINKS[f][amt]);b.textContent=freq==='once'?LBL.once[f]:LBL.monthly[f](amt)});
+    document.querySelector('.amt-pick').hidden=freq!=='monthly';
+    document.querySelector('.give-card').classList.toggle('is-monthly',freq==='monthly');
+  }
+  document.querySelectorAll('.freq-opt').forEach(function(o){o.addEventListener('click',function(){freq=o.getAttribute('data-freq');
+    document.querySelectorAll('.freq-opt').forEach(function(x){var on=x===o;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});syncGive()})});
+  document.querySelectorAll('.amt').forEach(function(c){c.addEventListener('click',function(){amt=c.getAttribute('data-amt');
+    document.querySelectorAll('.amt').forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});syncGive()})});
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   var f=document.getElementById('contact-form'),st=document.getElementById('form-status'),btn=document.getElementById('f-submit');
