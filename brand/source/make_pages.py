@@ -33,7 +33,7 @@ MINI_JS = """<script>
   function onScroll(){var nv=document.getElementById('nav'),d=window.scrollY>24||(nv&&nv.classList.contains('open'));h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var t=document.getElementById('menu-toggle'),n=document.getElementById('nav');
-  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu');onScroll()});}
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu');onScroll()});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!h.contains(e.target)){e.preventDefault();e.stopPropagation();n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=UR?'مینیو':'Menu';onScroll()}},true);}
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
 </script>"""

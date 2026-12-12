@@ -430,7 +430,7 @@ footer .brand .mark{width:34px;height:31px}
 
 /* Mobile: open menu covers the page; image-led hero */
 @media (max-width:1000px){
-  .nav.open{height:calc(100dvh - 72px);overflow-y:auto;box-shadow:0 24px 40px rgba(20,58,28,.12)}
+  .nav.open{max-height:calc(100dvh - 72px);overflow-y:auto;border-radius:0 0 18px 18px;box-shadow:0 0 0 100vmax rgba(8,18,10,.45);clip-path:inset(0 0 -100vmax 0)}
   html:has(.nav.open){overflow:hidden}
 }
 .lede-short{display:none}
@@ -795,6 +795,7 @@ footer .brand .mark{width:34px;height:31px}
   var t=document.getElementById('menu-toggle'),n=document.getElementById('nav');
   t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?STR.close:STR.menu;onScroll()});
   n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=STR.menu;onScroll()}});
+  document.addEventListener('click',function(e){if(n.classList.contains('open')&&!h.contains(e.target)){e.preventDefault();e.stopPropagation();n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=STR.menu;onScroll()}},true);
 
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     var sel='section .section-head, .why-grid .prose, .pillar, .flow-node, .loop, .model-foot > div, .site-grid > div, .way, .giving, .form, .step';

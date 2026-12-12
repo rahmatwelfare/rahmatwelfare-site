@@ -222,6 +222,34 @@ section[id]{scroll-margin-top:calc(24px - clamp(64px,9vw,120px))}
 .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
 .why-grid>*{min-width:0}
 .why-quote{font-family:var(--font-display);font-size:var(--step-2);line-height:1.25;color:var(--ink)}
+.pkmap-fig{margin:28px 0 0;max-width:420px}
+.pkmap{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
+.pkmap text{direction:ltr;unicode-bidi:isolate}
+.pkmap .mp-fill path{fill:none;stroke:color-mix(in srgb,var(--leaf) 26%,transparent);stroke-width:1}
+.pkmap .mp-line path,.pkmap .mp-ring path{fill:none;stroke:var(--leaf);stroke-linecap:round;stroke-linejoin:round}
+.pkmap .mp-line path{stroke-width:2.2}
+.pkmap .mp-ring path{stroke-width:2;stroke:color-mix(in srgb,var(--leaf) 80%,var(--ink))}
+.pkmap .mp-country{font:500 13px var(--font-body);letter-spacing:.32em;fill:color-mix(in srgb,var(--leaf) 55%,transparent)}
+.pkmap .mp-city{fill:var(--ink-soft)}
+.pkmap .mp-label{font:500 15px var(--font-body);fill:var(--ink-soft);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.pkmap .mp-main{font:italic 500 24px var(--font-display);fill:var(--leaf)}
+.pkmap .mp-dot{fill:var(--leaf);stroke:var(--paper);stroke-width:2.5}
+.pkmap .mp-pulse{fill:var(--leaf);opacity:.35;transform-box:fill-box;transform-origin:center;animation:mppulse 2.4s ease-out infinite}
+@keyframes mppulse{0%{transform:scale(1);opacity:.4}80%,100%{transform:scale(3.2);opacity:0}}
+.pkmap-js .pkmap .mp-line path,.pkmap-js .pkmap .mp-ring path{stroke-dasharray:1;stroke-dashoffset:1}
+.pkmap-js .pkmap .mp-fill,.pkmap-js .pkmap text,.pkmap-js .pkmap circle{opacity:0}
+.pkmap-js .pkmap.drawn .mp-line path{transition:stroke-dashoffset 2.2s ease-in-out;stroke-dashoffset:0}
+.pkmap-js .pkmap.drawn .mp-ring path{transition:stroke-dashoffset .9s ease-out 2.3s;stroke-dashoffset:0}
+.pkmap-js .pkmap.drawn .mp-fill{transition:opacity 1s ease 1.4s;opacity:1}
+.pkmap-js .pkmap.drawn text,.pkmap-js .pkmap.drawn circle{transition:opacity .6s ease 2s;opacity:1}
+.pkmap-js .pkmap.drawn .mp-pulse{opacity:.35}
+.pkmap-cap{margin-top:10px;font-size:var(--step--1);color:var(--ink-soft);max-width:36ch}
+[dir="rtl"] .pkmap .mp-label{font-family:var(--font-ur-body);font-size:17px}
+[dir="rtl"] .pkmap .mp-main{font-family:var(--font-ur-body);font-style:normal;font-size:24px}
+[dir="rtl"] .pkmap .mp-country{font-family:var(--font-ur-body);letter-spacing:0;font-size:18px}
+[dir="rtl"] .pkmap-cap{line-height:2}
+@media (max-width:860px){.pkmap-fig{max-width:340px;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.pkmap-js .pkmap *{opacity:1!important;stroke-dashoffset:0!important;transition:none!important}.pkmap .mp-pulse{display:none}}
 .why-quote em{color:var(--leaf)}
 @media (max-width:860px){.why-grid{grid-template-columns:1fr}}
 
@@ -402,7 +430,7 @@ footer .brand .mark{width:34px;height:31px}
 
 /* Mobile: open menu covers the page; image-led hero */
 @media (max-width:1000px){
-  .nav.open{height:calc(100dvh - 72px);overflow-y:auto;box-shadow:0 24px 40px rgba(20,58,28,.12)}
+  .nav.open{max-height:calc(100dvh - 72px);overflow-y:auto;border-radius:0 0 18px 18px;box-shadow:0 0 0 100vmax rgba(8,18,10,.45);clip-path:inset(0 0 -100vmax 0)}
   html:has(.nav.open){overflow:hidden}
 }
 .lede-short{display:none}
@@ -523,7 +551,7 @@ footer .brand .mark{width:34px;height:31px}
   function onScroll(){var nv=document.getElementById('nav'),d=window.scrollY>24||(nv&&nv.classList.contains('open'));h.classList.toggle('scrolled',d);document.body.classList.toggle('header-dark',d)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var t=document.getElementById('menu-toggle'),n=document.getElementById('nav');
-  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu');onScroll()});}
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?(UR?'بند کریں':'Close'):(UR?'مینیو':'Menu');onScroll()});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!h.contains(e.target)){e.preventDefault();e.stopPropagation();n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=UR?'مینیو':'Menu';onScroll()}},true);}
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
 </script>
